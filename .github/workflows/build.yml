@@ -1,26 +1,33 @@
 name: Build
-
+ 
 on:
   push:
     branches:
-      - Test_branch
-
-
+      - main
+ 
 jobs:
   build:
     name: Build and analyze
     runs-on: ubuntu-latest
-    
     steps:
+      # Checkout the repository code
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+ 
+      # Run Dependency Check (optional if you already have it as part of your build pipeline)
+
+ 
+      # Run SonarQube Scan with Dependency Check Report Path
       - uses: sonarsource/sonarqube-scan-action@v3
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-      # If you wish to fail your job when the Quality Gate is red, uncomment the
-      # following lines. This would typically be used to fail a deployment.
+        with:
+          extra-properties: |
+            sonar.dependencyCheck.htmlReportPath=/home/thahera/dependency-check-report.html
+ 
+      # If you wish to fail your job when the Quality Gate is red, uncomment the following lines
       # - uses: sonarsource/sonarqube-quality-gate-action@master
       #   timeout-minutes: 5
       #   env:
